@@ -1,20 +1,20 @@
-/* Base — fiel ao design "Landing Page.dc.html" */
+/* Base — identidade visual Soluna IA (violeta #7c4dff → azul #4d7cff, fundo índigo, sol dourado #ffb547) */
 
-/* Fontes hospedadas no próprio site (Google Fonts, licença OFL) — variáveis, subconjunto latino */
+/* Fontes da marca hospedadas no próprio site (licença OFL) — variáveis, subconjunto latino: Sora (títulos) e Inter (texto) */
 @font-face{font-family:'Sora';font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 html{scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:#0B0814;color:#F5F3F7;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:#110e2c;color:#f5f4fb;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-a:hover{color:#FF7A3D}
+a:hover{color:#86a8ff}
 input,select,textarea,button{font-family:inherit}
 img{max-width:none}
-::selection{background:#E8368F;color:#fff}
-:focus-visible{outline:2px solid #FF7A3D;outline-offset:3px;border-radius:6px}
+::selection{background:#7c4dff;color:#fff}
+:focus-visible{outline:2px solid #9db8ff;outline-offset:3px;border-radius:6px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:fixed;left:16px;top:-60px;z-index:200;padding:12px 16px;border-radius:12px;background:#F5F3F7;color:#14101C;font:600 14px/1 'Plus Jakarta Sans',sans-serif;transition:top .2s}
-.skip:focus{top:12px;color:#14101C}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;padding:12px 16px;border-radius:12px;background:#f5f4fb;color:#14122b;font:600 14px/1 Inter,sans-serif;transition:top .2s}
+.skip:focus{top:12px;color:#14122b}
 
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -28,21 +28,21 @@ img{max-width:none}
 html.js-pending [data-reveal]{visibility:hidden}
 
 /* Estados de hover (no design: atributo style-hover) */
-.h-grad-sm:hover{transform:translateY(-2px)!important;box-shadow:0 16px 36px -10px rgba(255,122,61,.75)!important;color:#fff!important}
-.h-grad:hover{transform:translateY(-2px)!important;box-shadow:0 20px 44px -12px rgba(255,122,61,.8)!important;color:#fff!important}
-.h-ghost:hover{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.45)!important;color:#F5F3F7!important}
+.h-grad-sm:hover{transform:translateY(-2px)!important;box-shadow:0 16px 36px -10px rgba(77,124,255,.75)!important;color:#fff!important}
+.h-grad:hover{transform:translateY(-2px)!important;box-shadow:0 20px 44px -12px rgba(77,124,255,.8)!important;color:#fff!important}
+.h-ghost:hover{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.45)!important;color:#f5f4fb!important}
 .marquee:hover{animation-play-state:paused!important}
 .logo-item:hover{color:#fff!important}
-.h-seg:hover{border-color:rgba(232,54,143,.4)!important}
-.h-chip:hover{background:rgba(232,54,143,.14)!important;border-color:rgba(232,54,143,.6)!important}
+.h-seg:hover{border-color:rgba(124,77,255,.4)!important}
+.h-chip:hover{background:rgba(124,77,255,.14)!important;border-color:rgba(124,77,255,.6)!important}
 .h-filter:hover{border-color:rgba(255,255,255,.6)!important}
-.port-card:hover .port-frame{border-color:rgba(232,54,143,.5)!important;transform:translateY(-4px)!important}
-.h-price:hover{box-shadow:0 20px 44px -12px rgba(255,122,61,.85)!important;filter:brightness(1.06);color:#fff!important}
-.h-pack:hover{background:rgba(232,54,143,.08)!important;border-color:rgba(232,54,143,.5)!important;color:#F5F3F7!important}
+.port-card:hover .port-frame{border-color:rgba(124,77,255,.5)!important;transform:translateY(-4px)!important}
+.h-price:hover{box-shadow:0 20px 44px -12px rgba(77,124,255,.85)!important;filter:brightness(1.06);color:#fff!important}
+.h-pack:hover{background:rgba(124,77,255,.08)!important;border-color:rgba(124,77,255,.5)!important;color:#f5f4fb!important}
 .h-testi:hover{border-color:rgba(255,255,255,.24)!important;background:rgba(255,255,255,.08)!important}
-.h-cta:hover{transform:translateY(-2px)!important;box-shadow:0 26px 60px -16px rgba(255,122,61,.9)!important;color:#fff!important}
+.h-cta:hover{transform:translateY(-2px)!important;box-shadow:0 26px 60px -16px rgba(77,124,255,.9)!important;color:#fff!important}
 .h-submit:hover{background:#fff!important;transform:translateY(-2px)!important}
-.h-focus:focus{border-color:#E8368F!important;box-shadow:0 0 0 3px rgba(232,54,143,.25)!important}
+.h-focus:focus{border-color:#a98bff!important;box-shadow:0 0 0 3px rgba(124,77,255,.25)!important}
 .h-scale:hover{transform:scale(1.06)!important}
 .h-light:hover{color:#fff!important}
 
@@ -69,9 +69,9 @@ html.js-pending [data-reveal]{visibility:hidden}
 .port-inner{position:sticky;top:0}
 /* Tela baixa demais para prender a seção: vira carrossel com barra de rolagem */
 .port-nopin .port-inner{position:relative!important;top:auto!important}
-.port-nopin .port-track{overflow-x:auto!important;scrollbar-width:thin!important;scrollbar-color:rgba(232,54,143,.6) transparent}
+.port-nopin .port-track{overflow-x:auto!important;scrollbar-width:thin!important;scrollbar-color:rgba(124,77,255,.6) transparent}
 .port-nopin .port-track::-webkit-scrollbar{display:block!important;height:6px}
-.port-nopin .port-track::-webkit-scrollbar-thumb{background:rgba(232,54,143,.6);border-radius:3px}
+.port-nopin .port-track::-webkit-scrollbar-thumb{background:rgba(124,77,255,.6);border-radius:3px}
 .port-track{overflow-x:visible}
 .port-card{flex:0 0 440px}
 @media (max-width:819.98px){
@@ -133,3 +133,23 @@ html.js-pending [data-reveal]{visibility:hidden}
 
 /* Celular: card +300 compacto no canto inferior direito da foto */
 @media (max-width:559.98px){.hero-sites{right:0!important;bottom:3%!important}.hero-sites>div{transform-origin:100% 100%!important}.hero-sites>div>div{width:150px!important;padding:12px 14px!important}.hero-sites svg{width:120px!important;height:24px!important}}
+
+/* Grades das seções novas: Problema (3 cards) e Diferenciais (6 cards) */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:819.98px){.g3{grid-template-columns:1fr}}
+@media (min-width:560px) and (max-width:999.98px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:559.98px){.g6{grid-template-columns:1fr}}
+
+/* Logo da Soluna no cabeçalho: sem a linha "AI Solutions Agency" em telas muito estreitas */
+@media (max-width:519.98px){.brand>span>span+span{display:none}}
+/* Faixa de chamada no celular: botão inteiro numa linha */
+@media (max-width:559.98px){.cta-mid-btn{width:100%;justify-content:center;padding:0 16px!important;font-size:15px!important}.cta-mid-btn>span[data-hon]{display:none!important}}
+
+/* Página de Contato */
+.ct-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:899.98px){.ct-grid{grid-template-columns:1fr}}
+.h-opt:hover{border-color:rgba(124,77,255,.6)!important;background:rgba(124,77,255,.1)!important;color:#f5f4fb!important}
+.h-submit:hover{color:#14122b!important}
+/* Celulares estreitos: logo, botão e menu cabem lado a lado no cabeçalho */
+@media (max-width:399.98px){#header>div{gap:10px!important}.hdr-m a svg{display:none}#header .brand svg{width:34px;height:34px}}

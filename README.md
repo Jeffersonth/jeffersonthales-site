@@ -1,19 +1,39 @@
-# Site — Jefferson Thales · Soluna IA
+# Site — Soluna IA (jeffersonthales.com)
 
-Landing page em HTML, CSS e JavaScript puros, construída a partir do design "Landing Page" do Claude Design. Não tem etapa de build nem dependências: o que está nesta pasta é exatamente o que vai para o ar.
+Funil de vendas da Soluna IA para criação de sites e agentes de IA: uma home pensada para levar o visitante ao WhatsApp e uma página de contato. HTML, CSS e JavaScript puros, sem etapa de build nem dependências: o que está nesta pasta é exatamente o que vai para o ar.
 
 ## Estrutura
 
 ```
 site/
-├─ index.html                     # a página inteira (SEO, schema, todas as seções)
-├─ politica-de-privacidade.html   # exigida pela LGPD (revisar antes de publicar)
+├─ index.html                     # home (funil): hero, problema, serviços, agentes de IA, portfólio, cases,
+│                                 # diferenciais, processo, incluso, preços, quem está por trás, dúvidas e formulário
+├─ contato/index.html             # página de contato (/contato/): WhatsApp, atalhos por serviço, formulário e canais
+├─ politica-de-privacidade.html   # exigida pela LGPD (revisar o texto modelo)
 ├─ robots.txt · sitemap.xml
 └─ assets/
    ├─ css/styles.css              # base, animações, estados de hover e regras de celular
-   ├─ js/main.js                  # animações de rolagem, portfólio, formulário
+   ├─ js/main.js                  # animações de rolagem, portfólio, formulário (roda nas duas páginas)
+   ├─ fonts/                      # Sora (títulos) e Inter (texto), hospedadas no site
    └─ img/                        # foto, prints do portfólio, favicon e imagem de compartilhamento
 ```
+
+## Identidade visual (Soluna IA)
+
+| Uso | Valor |
+| --- | --- |
+| Degradê da marca (botões, ícones) | `#7c4dff` → `#3d6bf5` (logo: `#7c4dff` → `#4d7cff`) |
+| Fundo escuro · cards | `#110e2c` · `#1a1640` |
+| Fundo claro (seção Serviços) | `#f4f3fa` |
+| Destaques em texto sobre o escuro | `#a98bff` (rótulos) e degradê `#b49cff` → `#86a8ff` (títulos) |
+| Sol da logo · acento de sucesso | `#ffb547` → `#ff7a45` · `#2bd0a8` |
+| Fontes | Sora (títulos) e Inter (texto) |
+
+A logo fica num `<symbol id="soluna-mark">` no começo de cada página e é usada com `<svg><use href="#soluna-mark"></use></svg>`.
+
+## Preços exibidos
+
+Sites a partir de **R$ 1.000** · Agentes de IA a partir de **R$ 1.500 + mensalidade**. Aparecem na home (seção Preços, faixa dos agentes, dúvidas e dados do Google), na página de contato e na imagem de compartilhamento.
 
 ## Ver no computador
 
@@ -23,11 +43,11 @@ Na pasta do projeto (um nível acima de `site/`):
 node ferramentas/servidor-local.mjs site 4321
 ```
 
-Depois abra http://localhost:4321.
+Depois abra http://localhost:4321 (a página de contato fica em http://localhost:4321/contato/).
 
 ## Publicar
 
-O site roda na VPS Hostinger como projeto Docker `jeffersonthales-site` (`docker-compose.yml`). Ao iniciar, o contêiner baixa este repositório (`deploy/start.sh`). Para publicar uma mudança: `git push` e reiniciar o projeto no Docker Manager do hPanel.
+O site roda na VPS Hostinger como projeto Docker `jeffersonthales-site` (`docker-compose.yml`). Ao iniciar, o contêiner baixa este repositório (`deploy/start.sh`). Para publicar uma mudança: `git push` e reiniciar o projeto no Docker Manager do hPanel. CSS e JS têm a versão no endereço (`?v=...`): ao editar, troque a versão nas três páginas.
 
 ## Configurações (topo de `assets/js/main.js`)
 
@@ -39,6 +59,6 @@ O site roda na VPS Hostinger como projeto Docker `jeffersonthales-site` (`docker
 ## Pendências
 
 - [ ] **Depoimentos**: a seção está escondida (`hidden`) até existirem depoimentos reais. Troque os textos e nomes e remova o atributo `hidden`.
-- [ ] **Portfólio**: confirmar os endereços da Clínica Floreser, XDN Travel e Kalango (hoje os cards apontam para a própria página).
+- [ ] **Cases**: os números da Lithium Company e da PG Prime vieram do design; confirme com os clientes.
 - [ ] **Política de Privacidade**: revisar o texto modelo.
-- [ ] **Google**: cadastrar o site no Search Console e enviar o `sitemap.xml`; criar o GA4 e medir cliques no WhatsApp.
+- [ ] **Google**: criar o GA4 e medir cliques no WhatsApp.
