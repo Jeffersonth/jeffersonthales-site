@@ -369,7 +369,7 @@
         .then(function (r) { if (!r.ok) throw new Error(); done(false); })
         .catch(function () { err.textContent = 'Não foi possível enviar agora. Tente pelo WhatsApp: (11) 92457-4553.'; err.hidden = false; });
     } else {
-      window.open(wa('Olá! Vim pelo site da Soluna IA.\nNome: ' + d.nome + '\nWhatsApp: ' + d.whatsapp + '\nProjeto: ' + d.tipo + (d.mensagem ? '\nMensagem: ' + d.mensagem : '')), '_blank', 'noopener');
+      window.open(wa('Olá, Jefferson! Vim pelo seu site.\nNome: ' + d.nome + '\nWhatsApp: ' + d.whatsapp + '\nProjeto: ' + d.tipo + (d.mensagem ? '\nMensagem: ' + d.mensagem : '')), '_blank', 'noopener');
       done(true);
     }
   });

@@ -141,8 +141,8 @@ html.js-pending [data-reveal]{visibility:hidden}
 @media (min-width:560px) and (max-width:999.98px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:559.98px){.g6{grid-template-columns:1fr}}
 
-/* Logo da Soluna no cabeçalho: sem a linha "AI Solutions Agency" em telas muito estreitas */
-@media (max-width:519.98px){.brand>span>span+span{display:none}}
+/* Marca (lua da Soluna + nome) no celular: sem a linha "Fundador da Soluna IA", nome menor e botão sem ícone para caber tudo */
+@media (max-width:519.98px){.brand>span>span+span{display:none}#header>div{gap:10px!important}.hdr-m a svg{display:none}#header .brand svg{width:34px;height:34px}.brand-name{font-size:17px!important}}
 /* Faixa de chamada no celular: botão inteiro numa linha */
 @media (max-width:559.98px){.cta-mid-btn{width:100%;justify-content:center;padding:0 16px!important;font-size:15px!important}.cta-mid-btn>span[data-hon]{display:none!important}}
 
@@ -151,5 +151,5 @@ html.js-pending [data-reveal]{visibility:hidden}
 @media (max-width:899.98px){.ct-grid{grid-template-columns:1fr}}
 .h-opt:hover{border-color:rgba(124,77,255,.6)!important;background:rgba(124,77,255,.1)!important;color:#f5f4fb!important}
 .h-submit:hover{color:#14122b!important}
-/* Celulares estreitos: logo, botão e menu cabem lado a lado no cabeçalho */
-@media (max-width:399.98px){#header>div{gap:10px!important}.hdr-m a svg{display:none}#header .brand svg{width:34px;height:34px}}
+/* Celulares bem estreitos: só o nome, sem a lua, no cabeçalho */
+@media (max-width:379.98px){#header .brand svg{display:none}}
