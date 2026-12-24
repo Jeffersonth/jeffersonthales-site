@@ -60,6 +60,6 @@ O site roda na VPS Hostinger como projeto Docker `jeffersonthales-site` (`docker
 ## Pendências
 
 - [ ] **Depoimentos**: a seção saiu do HTML em 24/12/2026 porque só tinha textos de exemplo. O modelo está no histórico do Git (commit `30f3aa2`, `index.html`); volte com depoimentos reais.
-- [ ] **Cases**: os números e as frases da Lithium Company e da PG Prime são ILUSTRATIVOS (vieram do design). Troque pelos reais, com autorização dos clientes.
+- [ ] **Cases**: mostram objetivo, solução e entregas. Para voltar a exibir resultados em números ou frases, use dados reais autorizados pelos clientes.
 - [ ] **Política de Privacidade**: revisar o texto modelo.
 - [ ] **Google**: criar o GA4 e medir cliques no WhatsApp.
