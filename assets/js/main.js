@@ -106,7 +106,7 @@
   function renderSteps() {
     $$('[data-step]').forEach(function (s, i) {
       var on = i === state.step;
-      s.style.opacity = on ? 1 : 0.4;
+      s.style.opacity = on ? 1 : 0.7;
       var bar = $('[data-bar]', s); if (bar) bar.style.transform = on ? 'scaleX(1)' : 'scaleX(0)';
     });
   }
