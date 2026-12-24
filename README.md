@@ -10,6 +10,7 @@ site/
 │                                 # diferenciais, processo, incluso, preços, quem está por trás, dúvidas e formulário
 ├─ contato/index.html             # página de contato (/contato/): WhatsApp, atalhos por serviço, formulário e canais
 ├─ politica-de-privacidade.html   # exigida pela LGPD (revisar o texto modelo)
+├─ 404.html                       # página de erro
 ├─ robots.txt · sitemap.xml
 └─ assets/
    ├─ css/styles.css              # base, animações, estados de hover e regras de celular
@@ -58,7 +59,7 @@ O site roda na VPS Hostinger como projeto Docker `jeffersonthales-site` (`docker
 
 ## Pendências
 
-- [ ] **Depoimentos**: a seção está escondida (`hidden`) até existirem depoimentos reais. Troque os textos e nomes e remova o atributo `hidden`.
-- [ ] **Cases**: os números da Lithium Company e da PG Prime vieram do design; confirme com os clientes.
+- [ ] **Depoimentos**: a seção saiu do HTML em 24/12/2026 porque só tinha textos de exemplo. O modelo está no histórico do Git (commit `30f3aa2`, `index.html`); volte com depoimentos reais.
+- [ ] **Cases**: os números e as frases da Lithium Company e da PG Prime são ILUSTRATIVOS (vieram do design). Troque pelos reais, com autorização dos clientes.
 - [ ] **Política de Privacidade**: revisar o texto modelo.
 - [ ] **Google**: criar o GA4 e medir cliques no WhatsApp.

@@ -9,6 +9,14 @@ RewriteRule ^ https://www.jeffersonthales.com%{REQUEST_URI} [R=301,L]
 # Endereços antigos do WordPress voltam para a página inicial
 RewriteRule ^(wp-admin|wp-content|wp-includes|wp-login\.php|xmlrpc\.php|feed)(/.*)?$ https://www.jeffersonthales.com/ [R=301,L]
 
+# Um endereço só por página: sem /index.html e com a barra final, direto em https (o redirecionamento padrão do Apache iria por http)
+RewriteCond %{THE_REQUEST} \s/+(contato/)?index\.html[\s?] [NC]
+RewriteRule ^(contato/)?index\.html$ https://www.jeffersonthales.com/$1 [R=301,L,NC]
+RewriteRule ^contato$ https://www.jeffersonthales.com/contato/ [R=301,L]
+
+# Página de erro própria
+ErrorDocument 404 /404.html
+
 # Arquivos internos
 RedirectMatch 404 ^/(Dockerfile|docker-compose\.yml|README\.md)$
 

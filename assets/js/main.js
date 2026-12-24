@@ -24,25 +24,36 @@
   var io;
   function setupReveal() {
     if (rm) return;
+    var mob = isMob(); // lido uma vez: innerWidth dentro do laço refaria o layout a cada elemento
     var words = $$('[data-word]');
     var tops = [];
     words.forEach(function (w) { var t = Math.round(w.parentNode.offsetTop); if (tops.indexOf(t) < 0) tops.push(t); });
     tops.sort(function (a, b) { return a - b; });
     words.forEach(function (w) { w.setAttribute('data-delay', 160 + tops.indexOf(Math.round(w.parentNode.offsetTop)) * 110); });
 
+    // Alvo do observador de cada elemento, decidido antes das escritas de estilo abaixo (evita recalcular o layout).
+    // Um elemento deslocado para fora de um pai com overflow:hidden (palavras do H1, títulos)
+    // nunca "intersecta"; nesses casos observa-se o pai. Idem para os recortados por clip-path (cards de Serviços).
+    var targets = $$('[data-reveal],[data-count],[data-draw]').map(function (el) {
+      var t = el, par = el.parentElement;
+      if (el.hasAttribute('data-reveal') && par && par.children.length === 1 && getComputedStyle(par).overflow === 'hidden') t = par;
+      if (el.hasAttribute('data-clip-from') && par) t = par;
+      return [el, t];
+    });
+
     $$('[data-reveal]').forEach(function (el) {
       el._tr = el.style.transition; el._fin = el.style.transform || ''; el._op = el.style.opacity || '';
       var cf = el.getAttribute('data-clip-from');
       if (cf) { el._clip = el.style.clipPath || ''; el.style.clipPath = cf; }
       el.style.transition = 'none';
-      var from = (isMob() && el.getAttribute('data-from-mob')) || el.getAttribute('data-from') || 'translateY(28px)';
+      var from = (mob && el.getAttribute('data-from-mob')) || el.getAttribute('data-from') || 'translateY(28px)';
       el.style.transform = from + (el._fin && !el.hasAttribute('data-replace') ? ' ' + el._fin : '');
       if (!el.hasAttribute('data-noop')) el.style.opacity = '0';
     });
     $$('[data-count]').forEach(function (el) { el.textContent = '0'; });
     $$('[data-draw]').forEach(function (svg) {
       var shapes = svg.tagName.toLowerCase() === 'svg' ? $$('path,polyline,circle', svg) : [svg];
-      shapes.forEach(function (p) { var L = p.getTotalLength ? p.getTotalLength() : 200; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+      shapes.forEach(function (p) { p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1'; });
     });
 
     io = new IntersectionObserver(function (entries) {
@@ -55,15 +66,9 @@
         });
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    // Um elemento deslocado para fora de um pai com overflow:hidden (palavras do H1, títulos)
-    // nunca "intersecta"; nesses casos observa-se o pai.
-    $$('[data-reveal],[data-count],[data-draw]').forEach(function (el) {
-      var t = el, par = el.parentElement;
-      if (el.hasAttribute('data-reveal') && par && getComputedStyle(par).overflow === 'hidden' && par.children.length === 1) t = par;
-      // Idem para elementos totalmente recortados por clip-path (cards de Serviços)
-      if (el.hasAttribute('data-clip-from') && par) t = par;
-      (t._revEls = t._revEls || []).push(el);
-      io.observe(t);
+    targets.forEach(function (p) {
+      (p[1]._revEls = p[1]._revEls || []).push(p[0]);
+      io.observe(p[1]);
     });
   }
 
