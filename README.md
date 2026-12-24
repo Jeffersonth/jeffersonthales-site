@@ -36,7 +36,9 @@ A logo fica num `<symbol id="soluna-mark">` no começo de cada página e é usad
 
 ## Preços exibidos
 
-Sites a partir de **R$ 1.000** · Agentes de IA a partir de **R$ 1.500 + mensalidade**. Aparecem na home (seção Preços, faixa dos agentes, dúvidas e dados do Google), na página de contato e na imagem de compartilhamento.
+Foco local em **João Pessoa - PB** (home, contato e criação de sites); loja virtual e agente de IA miram o Brasil todo.
+
+Sites a partir de **R$ 1.000** · Loja virtual a partir de **R$ 2.000** · Agentes de IA a partir de **R$ 1.500 + mensalidade**. Aparecem na home (seção Preços, faixa dos agentes, dúvidas e dados do Google), na página de contato e na imagem de compartilhamento.
 
 ## Ver no computador
 
