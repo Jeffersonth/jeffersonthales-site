@@ -8,6 +8,8 @@ Funil de vendas da Soluna IA para criação de sites e agentes de IA: uma home p
 site/
 ├─ index.html                     # home (funil): hero, problema, serviços, agentes de IA, portfólio, cases,
 │                                 # diferenciais, processo, incluso, preços, quem está por trás, dúvidas e formulário
+├─ criacao-de-sites/ · loja-virtual/ · agente-de-ia-whatsapp/   # páginas de serviço, geradas por ferramentas/gerar-servicos.mjs
+│                                 # (na pasta do projeto, fora do repositório): edite o texto lá e rode de novo
 ├─ contato/index.html             # página de contato (/contato/): WhatsApp, atalhos por serviço, formulário e canais
 ├─ politica-de-privacidade.html   # exigida pela LGPD (revisar o texto modelo)
 ├─ 404.html                       # página de erro
